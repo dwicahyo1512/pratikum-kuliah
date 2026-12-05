@@ -12,7 +12,10 @@
     "p5": "npx serve .",
     "p6": "npm --prefix 6/praktikum-vue run dev",
     "p6:build": "npm --prefix 6/praktikum-vue run build",
-    "p6:preview": "npm --prefix 6/praktikum-vue run preview"
+    "p6:preview": "npm --prefix 6/praktikum-vue run preview",
+    "p7": "npm --prefix 7/praktikum-vue run dev",
+    "p7:build": "npm --prefix 7/praktikum-vue run build",
+    "p7:preview": "npm --prefix 7/praktikum-vue run preview"
   },
   "keywords": [
     "praktikum",
@@ -27,7 +30,9 @@
     "vue",
     "vue3",
     "vite",
-    "computed-property"
+    "computed-property",
+    "vue-router",
+    "pinia"
   ],
   "author": "Muhamad Dwi Cahyo <202569040042>",
   "license": "MIT"
