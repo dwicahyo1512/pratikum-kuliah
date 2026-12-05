@@ -47,6 +47,21 @@ pratikum-kuliah/
 │   │   └── vite.config.js      # Konfigurasi Vite bundler
 │   ├── pratikum6.html          # Antarmuka web standalone Vue 3 (zero-build)
 │   └── index.html              # Redirect entrypoint helper ke pratikum6.html
+├── 7/
+│   ├── praktikum-vue/          # Praktikum 7: Proyek Vite Vue 3 + Vue Router + Pinia
+│   │   ├── src/
+│   │   │   ├── router/index.js # Konfigurasi rute / (Beranda) dan /cart (Keranjang)
+│   │   │   ├── stores/cart.js  # Store Pinia useCartStore (state keranjang reaktif)
+│   │   │   ├── views/          # BerandaView.vue (katalog) & CartView.vue (keranjang)
+│   │   │   ├── components/ProductCard.vue # Kartu produk + tombol beli reaktif
+│   │   │   ├── data/products.js # Data 3 produk & helper formatRupiah
+│   │   │   ├── App.vue         # Root component, nav RouterLink & badge keranjang
+│   │   │   ├── main.js         # Entrypoint: createApp + Pinia + Router
+│   │   │   └── style.css       # Styling modern responsif
+│   │   ├── package.json        # Dependensi vue-router & pinia
+│   │   └── vite.config.js      # Konfigurasi Vite bundler
+│   ├── pratikum7.html          # Antarmuka web standalone Vue Router + Pinia (zero-build CDN)
+│   └── index.html              # Redirect entrypoint helper ke pratikum7.html
 ├── tugas-es6.mjs               # Praktikum 4: Entrypoint root runner alias
 ├── index.html                  # Portal navigasi terpusat antarmuka web
 ├── package.json                # Skrip runner & metadata proyek
@@ -164,6 +179,39 @@ pratikum-kuliah/
   # 2. Atau akses via Web Portal statis
   npm start
   # lalu buka http://localhost:3000/6/pratikum6.html
+  ```
+
+
+### 📌 Praktikum 7 — Vue Router & Pinia: Aplikasi Katalog Produk
+- **Topik**: Implementasi navigasi multi-halaman dengan Vue Router dan state management global dengan Pinia pada aplikasi katalog produk:
+  1. **Instalasi Dependensi**:
+     - `npm i vue-router pinia` pada proyek Vite Vue 3 (`7/praktikum-vue`).
+  2. **Konfigurasi Vue Router (Minimal 2 Rute)**:
+     - Rute `/`: Halaman Beranda Katalog Produk (`BerandaView.vue`).
+     - Rute `/cart`: Halaman Keranjang Belanja (`CartView.vue`).
+     - Navigasi deklaratif via `<RouterLink>` dan render dinamis via `<RouterView>` dengan history mode.
+  3. **Komponen `ProductCard.vue`**:
+     - Menampilkan minimal 3 produk berbeda (keyboard, mouse, headset) dengan harga terformat `Intl.NumberFormat`.
+     - Tombol **Beli** memanggil action `cart.add(product)` dari store Pinia.
+  4. **State Management Pinia (`useCartStore()`)**:
+     - State `items` (ref), getter `count` & `totalPrice` (computed), action `add/increase/decrease/remove/clear`.
+     - Item yang ditambahkan dari halaman `/` langsung muncul secara **reaktif** di halaman `/cart` tanpa refresh.
+     - Badge jumlah item di navigasi ikut ter-update otomatis.
+  5. **Dua Mode Eksekusi Fleksibel**:
+     - **Mode Vite Dev Server (Official)**: Dijalankan langsung melalui Vite server dengan dependensi npm.
+     - **Mode Standalone Web (`7/pratikum7.html`)**: Vue 3 + Vue Router 4 + Pinia 3 via CDN ESM, dapat diakses melalui portal web tanpa build step.
+- **Berkas**: `7/praktikum-vue/src/router/index.js`, `7/praktikum-vue/src/stores/cart.js`, `7/praktikum-vue/src/components/ProductCard.vue`, `7/praktikum-vue/src/views/BerandaView.vue`, `7/praktikum-vue/src/views/CartView.vue`, `7/pratikum7.html`, `7/index.html`.
+- **Cara Menjalankan**:
+  ```bash
+  # 1. Menjalankan Vite Development Server (Praktikum 7)
+  npm run p7
+  # Atau masuk ke folder proyek
+  cd 7/praktikum-vue
+  npm run dev
+
+  # 2. Atau akses via Web Portal statis
+  npm start
+  # lalu buka http://localhost:3000/7/pratikum7.html
   ```
 
 ---
