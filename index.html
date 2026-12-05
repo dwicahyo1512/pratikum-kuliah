@@ -157,6 +157,7 @@
 .badge-p4 { background: #f3e8ff; color: #6b21a8; }
 .badge-p5 { background: #e0f2fe; color: #0369a1; }
 .badge-p6 { background: #e0e7ff; color: #4338ca; }
+.badge-p7 { background: #dcfce7; color: #15803d; }
 
         .practicum-card h3 {
             font-size: 1.25rem;
@@ -331,7 +332,8 @@
         <div class="header-content">
             <span class="badge-academic">Repositori Pembelajaran &amp; Tugas Kuliah</span>
             <h1>Koleksi Praktikum Pemrograman Web</h1>
-            <p>Kumpulan kode tugas terstruktur mata kuliah Pemrograman Web dari Praktikum 1 hingga Praktikum 6.</p>
+            <p>Kumpulan kode tugas terstruktur mata kuliah Pemrograman Web dari Praktikum 1 hingga Praktikum 7.</p>
+
             <div class="meta-chips">
                 <span class="chip">👤 Muhamad Dwi Cahyo</span>
                 <span class="chip">🆔 NIM: 202569040042</span>
@@ -502,6 +504,34 @@
                     </button>
                     <a href="https://vuejs.org/" target="_blank" rel="noopener" class="btn btn-outline">
                         🌐 Dokumentasi Vue.js 3
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRAKTIKUM 7 -->
+            <div class="practicum-card">
+                <div>
+                    <span class="card-badge badge-p7">Praktikum 07</span>
+                    <h3>Vue Router &amp; Pinia: Katalog Produk</h3>
+                    <p class="desc">
+                        Aplikasi katalog produk dengan navigasi multi-halaman berbasis Vue Router (rute / dan /cart) serta state management global Pinia: tombol beli pada komponen ProductCard menambah item secara reaktif ke halaman keranjang belanja.
+                    </p>
+                    <ul class="features-list">
+                        <li>Instalasi vue-router dan pinia (npm i vue-router pinia)</li>
+                        <li>Konfigurasi Router: Rute / (Beranda) &amp; /cart (Keranjang)</li>
+                        <li>Komponen ProductCard.vue dengan 3 Produk Berbeda</li>
+                        <li>Integrasi useCartStore(): Tombol Beli Reaktif antar Halaman</li>
+                    </ul>
+                </div>
+                <div class="actions-group">
+                    <a href="7/pratikum7.html" class="btn btn-primary">
+                        🛒 Buka Aplikasi Router + Pinia (P7)
+                    </a>
+                    <button type="button" class="btn btn-terminal" onclick="openConsolePreviewP7()">
+                        📄 Preview Store useCartStore
+                    </button>
+                    <a href="https://pinia.vuejs.org/" target="_blank" rel="noopener" class="btn btn-outline">
+                        🌐 Dokumentasi Pinia
                     </a>
                 </div>
             </div>
@@ -739,6 +769,56 @@
                 "    </li>",
                 "  </ul>",
                 "</template>"
+            ].join("\\n");
+
+            document.getElementById('terminalOutput').textContent = output;
+            document.getElementById('codeModal').style.display = 'flex';
+        }
+
+        function openConsolePreviewP7() {
+            document.getElementById('modalTitle').textContent = "Kode Sumber: 7/praktikum-vue/src/stores/cart.js";
+            const output = [
+                "// ==========================================================================",
+                "// Praktikum 07: Store Pinia useCartStore (Vue 3 + Pinia)",
+                "// Mahasiswa: Muhamad Dwi Cahyo (202569040042) - TI 3C",
+                "// ==========================================================================",
+                "",
+                "import { defineStore } from 'pinia'",
+                "import { ref, computed } from 'vue'",
+                "",
+                "export const useCartStore = defineStore('cart', () => {",
+                "  // state: daftar item di keranjang",
+                "  const items = ref([])",
+                "",
+                "  // getter: total jumlah barang",
+                "  const count = computed(() =>",
+                "    items.value.reduce((total, item) => total + item.qty, 0),",
+                "  )",
+                "",
+                "  // getter: total harga belanja",
+                "  const totalPrice = computed(() =>",
+                "    items.value.reduce((total, item) => total + item.qty * item.price, 0),",
+                "  )",
+                "",
+                "  // action: tambah produk ke keranjang (reaktif terhadap halaman /cart)",
+                "  function add(product) {",
+                "    const existing = items.value.find((item) => item.id === product.id)",
+                "    if (existing) {",
+                "      existing.qty++",
+                "    } else {",
+                "      items.value.push({ ...product, qty: 1 })",
+                "    }",
+                "  }",
+                "",
+                "  return { items, count, totalPrice, add }",
+                "})",
+                "",
+                "<!-- Integrasi pada ProductCard.vue -->",
+                "<script setup>",
+                "import { useCartStore } from '../stores/cart'",
+                "const cart = useCartStore()",
+                "function beli() { cart.add(props.product) }",
+                "<\\/script>"
             ].join("\\n");
 
             document.getElementById('terminalOutput').textContent = output;
