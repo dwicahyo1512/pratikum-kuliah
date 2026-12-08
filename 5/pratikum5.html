@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Praktikum 05 — Integrasi Web API Publik (Open-Meteo &amp; GitHub) | Muhamad Dwi Cahyo</title>
-    <meta name="description" content="Aplikasi pencarian prakiraan cuaca Open-Meteo API dan profil GitHub publik menggunakan HTML, CSS, dan JavaScript murni (Vanilla JS) dengan penanganan state lengkap.">
+    <title>Praktikum 05 — Pencarian Profil GitHub | Muhamad Dwi Cahyo</title>
+    <meta name="description" content="Aplikasi pencarian profil GitHub sederhana menggunakan HTML, CSS, dan JavaScript murni (Vanilla JS) dengan penanganan state loading, sukses, dan 404 User tidak ditemukan.">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,8 +15,8 @@
     <header>
         <div class="header-container">
             <div class="header-brand">
-                <h1>🌦️ Praktikum 05 &bull; Integrasi Web API</h1>
-                <p>Implementasi Fetch API, Asynchronous JS, dan Penanganan State Aplikasi</p>
+                <h1>🐙 Praktikum 05 &bull; Pencarian Profil GitHub</h1>
+                <p>Aplikasi Web Sederhana dengan HTML, CSS, dan JavaScript Murni (Fetch API)</p>
             </div>
             <div class="badge-student">
                 <div class="name">Muhamad Dwi Cahyo</div>
@@ -26,50 +26,40 @@
     </header>
 
     <!-- ======================================================================
-         2. NAVBAR: NAVIGASI PORTAL & TAB MODE SWITCHER
+         2. NAVBAR: NAVIGASI KEMBALI KE PORTAL UTAMA
          ====================================================================== -->
     <div class="nav-bar">
         <div class="nav-container">
             <a href="../index.html" class="back-link">
                 &larr; Kembali ke Portal Utama
             </a>
-
-            <!-- Mode Switcher: Open-Meteo API (Utama) & GitHub Profile API -->
-            <div class="tabs-wrapper" role="tablist" aria-label="Mode Pencarian API">
-                <button type="button" id="tabWeather" class="tab-btn active" role="tab" aria-selected="true">
-                    🌦️ Open-Meteo Cuaca
-                </button>
-                <button type="button" id="tabGithub" class="tab-btn" role="tab" aria-selected="false">
-                    🐙 GitHub Profil
-                </button>
-            </div>
         </div>
     </div>
 
     <!-- ======================================================================
-         3. MAIN CONTENT: FORM PENCARIAN & CONTAINER STATE
+         3. MAIN CONTENT: FORM PENCARIAN PROFIL GITHUB & CONTAINER STATE
          ====================================================================== -->
     <main>
         
         <div class="card-box">
             <div class="section-head">
-                <h2 id="formLabel">Cari Prakiraan Cuaca Kota (Open-Meteo API)</h2>
-                <p>Data cuaca real-time global tanpa API key memanfaatkan standard modern Fetch API.</p>
+                <h2 id="formLabel">Cari Profil Pengguna GitHub</h2>
+                <p>Masukkan username GitHub untuk mengambil data profil langsung dari GitHub REST API publik.</p>
             </div>
 
-            <!-- Formulir Pencarian Publik API -->
+            <!-- Formulir Pencarian Profil GitHub -->
             <form id="searchForm" class="search-form" autocomplete="off">
                 <div class="input-group">
                     <input 
                         type="text" 
                         id="searchInput" 
                         class="search-input" 
-                        placeholder="Ketik nama kota, contoh: Palembang, Jakarta, Tokyo..." 
+                        placeholder="Ketik username GitHub, contoh: octocat, torvalds..." 
                         required 
-                        aria-label="Input kata kunci pencarian API"
+                        aria-label="Username GitHub"
                     >
                     <button type="submit" id="searchBtn" class="btn-search">
-                        🔍 Cari Data
+                        🔍 Cari Profil
                     </button>
                 </div>
 
@@ -89,16 +79,16 @@
              4. SPESIFIKASI TEKNIS & KEPATUHAN RUBRIK PRAKTIKUM
              ================================================================== -->
         <section class="spec-box">
-            <h4>📋 Pemenuhan Syarat Tugas Praktikum Pertemuan 06</h4>
+            <h4>📋 Pemenuhan Syarat Tugas Praktikum 05</h4>
             <ul>
-                <li><strong>HTML, CSS, &amp; JavaScript Murni (Vanilla JS):</strong> Tidak menggunakan framework/library eksternal (React/Vue/Axios), murni native <code>fetch()</code> dan DOM API.</li>
-                <li><strong>Integrasi REST API Publik:</strong> Memanggil Open-Meteo API (Geocoding &amp; Open-Source Forecast) serta GitHub Users API (<code>https://api.github.com/users/{username}</code>).</li>
-                <li><strong>Kelengkapan Informasi:</strong> Menampilkan nama lokasi/avatar, koordinat/bio, suhu &amp; kelembapan / repositori publik, serta tautan profil/data resmi.</li>
+                <li><strong>HTML, CSS, &amp; JavaScript Murni (Vanilla JS):</strong> Tanpa framework atau library eksternal, murni menggunakan native <code>fetch()</code> dan manipulasi DOM.</li>
+                <li><strong>Integrasi API GitHub Publik:</strong> Memanggil endpoint <code>https://api.github.com/users/{username}</code> dari form input pengguna.</li>
+                <li><strong>Data Profil yang Ditampilkan:</strong> Avatar, nama, bio, jumlah repositori publik, dan link profil GitHub.</li>
                 <li><strong>Penanganan 3 Kondisi Wajib:</strong>
                     <ol style="margin-left: 20px; margin-top: 4px;">
-                        <li><em>Loading State:</em> Menampilkan spinner animasi CSS dan indikator teks saat proses <code>fetch()</code> berlangsung.</li>
-                        <li><em>Success State:</em> Menampilkan kartu informasi rapi saat response berstatus <code>200 OK</code>.</li>
-                        <li><em>Not Found / 404 Error State:</em> Menampilkan pesan ramah pengguna jika kota tidak ada atau status <code>404 (User tidak ditemukan)</code>.</li>
+                        <li><em>Loading:</em> Menampilkan indikator loading saat HTTP request berjalan.</li>
+                        <li><em>Berhasil:</em> Menampilkan kartu profil lengkap saat data berhasil diambil.</li>
+                        <li><em>Status 404:</em> Menampilkan pesan <strong>User tidak ditemukan</strong> jika status response <code>404</code>.</li>
                     </ol>
                 </li>
             </ul>
@@ -111,7 +101,7 @@
          ====================================================================== -->
     <footer>
         <p>&copy; 2026 Muhamad Dwi Cahyo &mdash; NIM: 202569040042 &bull; TI 3C</p>
-        <p style="margin-top: 4px; font-size: 0.82rem;">Pemrograman Web (Vue.js + Hono + Cloudflare D1) &bull; Praktikum 05</p>
+        <p style="margin-top: 4px; font-size: 0.82rem;">Pemrograman Web &bull; Praktikum 05 (Pencarian Profil GitHub)</p>
     </footer>
 
     <!-- Script Vanilla JavaScript -->
