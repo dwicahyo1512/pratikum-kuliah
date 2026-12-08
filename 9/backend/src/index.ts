@@ -43,7 +43,7 @@ app.get('/api/inventaris/:id', (c) => {
 
 // 3. POST /api/inventaris - Tambah barang inventaris baru
 app.post('/api/inventaris', async (c) => {
-  const body = await c.req.json().catch(() => null)
+  const body = await c.req.json<Partial<BarangInventaris>>().catch(() => null)
   if (!body || !body.nama || !body.kategori) {
     return c.json(
       {

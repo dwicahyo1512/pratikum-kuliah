@@ -1,0 +1,24 @@
+### 1. Ambil semua data inventaris lab
+GET http://localhost:5173/api/inventaris
+Accept: application/json
+
+### 2. Ambil detail satu barang berdasarkan ID (ID = 1)
+GET http://localhost:5173/api/inventaris/1
+Accept: application/json
+
+### 3. Uji ID tidak ditemukan (404)
+GET http://localhost:5173/api/inventaris/999
+Accept: application/json
+
+### 4. Tambah barang inventaris baru
+POST http://localhost:5173/api/inventaris
+Content-Type: application/json
+
+{
+  "kode": "LAB-SWT-002",
+  "nama": "Switch TP-Link TL-SG1024D 24-Port",
+  "kategori": "switch",
+  "jumlah": 2,
+  "kondisi": "Baik",
+  "lokasi": "Lab Jaringan 2"
+}
