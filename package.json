@@ -15,7 +15,11 @@
     "p6:preview": "npm --prefix 6/praktikum-vue run preview",
     "p7": "npm --prefix 7/praktikum-vue run dev",
     "p7:build": "npm --prefix 7/praktikum-vue run build",
-    "p7:preview": "npm --prefix 7/praktikum-vue run preview"
+    "p7:preview": "npm --prefix 7/praktikum-vue run preview",
+    "p9": "npm --prefix 9/backend run dev",
+    "p9:build": "npm --prefix 9/backend run build",
+    "p10": "npm --prefix 10/backend run dev",
+    "p10:build": "npm --prefix 10/backend run build"
   },
   "keywords": [
     "praktikum",

@@ -535,6 +535,56 @@
                     </a>
                 </div>
             </div>
+
+            <!-- PRAKTIKUM 9 -->
+            <div class="practicum-card">
+                <div>
+                    <span class="card-badge badge-p5">Praktikum 09</span>
+                    <h3>REST API Inventaris Lab (Hono)</h3>
+                    <p class="desc">
+                        Inisialisasi proyek backend Hono di <code>9/backend</code> dengan koleksi data inventaris laboratorium (komputer, proyektor, switch, router) dan 3 endpoint REST API.
+                    </p>
+                    <ul class="features-list">
+                        <li><code>GET /api/inventaris</code> &mdash; Daftar semua barang</li>
+                        <li><code>GET /api/inventaris/:id</code> &mdash; Detail satu barang (404 jika tidak ada)</li>
+                        <li><code>POST /api/inventaris</code> &mdash; Tambah barang inventaris baru</li>
+                        <li>Dilengkapi file uji REST Client (<code>9/backend/test-api.http</code>)</li>
+                    </ul>
+                </div>
+                <div class="actions-group">
+                    <a href="9/backend/test-api.http" class="btn btn-primary">
+                        📡 Lihat File Uji REST Client (P9)
+                    </a>
+                    <a href="https://hono.dev/" target="_blank" rel="noopener" class="btn btn-outline">
+                        🌐 Dokumentasi Hono
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRAKTIKUM 10 -->
+            <div class="practicum-card">
+                <div>
+                    <span class="card-badge badge-p6">Praktikum 10</span>
+                    <h3>Validasi Input dengan Zod &amp; Hono</h3>
+                    <p class="desc">
+                        Implementasi validasi pendaftaran akun menggunakan <code>zod</code> dan <code>@hono/zod-validator</code> pada endpoint <code>POST /api/auth/register</code>.
+                    </p>
+                    <ul class="features-list">
+                        <li>Skema Zod: nama (min 3), email, password (min 8), umur (min 17)</li>
+                        <li>Respon <code>201 Created</code> saat data valid</li>
+                        <li>Respon <code>400 Bad Request</code> dengan rincian field yang salah</li>
+                        <li>Dilengkapi file uji REST Client (<code>10/backend/test-api.http</code>)</li>
+                    </ul>
+                </div>
+                <div class="actions-group">
+                    <a href="10/backend/test-api.http" class="btn btn-primary">
+                        🛡️ Lihat File Uji Validasi (P10)
+                    </a>
+                    <a href="https://zod.dev/" target="_blank" rel="noopener" class="btn btn-outline">
+                        🌐 Dokumentasi Zod
+                    </a>
+                </div>
+            </div>
         </div>
     </main>
 
