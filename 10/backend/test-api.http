@@ -1,0 +1,21 @@
+### 1. Uji pendaftaran dengan data valid (Expected: 201 Created)
+POST http://localhost:5173/api/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Muhamad Dwi Cahyo",
+  "email": "dwicahyo@example.com",
+  "password": "password123",
+  "umur": 20
+}
+
+### 2. Uji pendaftaran dengan data yang sengaja salah (Expected: 400 Bad Request + rincian field)
+POST http://localhost:5173/api/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Di",
+  "email": "bukan-email",
+  "password": "123",
+  "umur": 15
+}
